@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { navigation } from "../database/navigation";
 import { personalInfo } from "../database/personal";
 import { useScrollSpy } from "../hooks/useScrollSpy";
@@ -9,6 +10,7 @@ import { cn } from "../utils/helpers";
 export default function Navbar({ theme, toggleTheme }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const navigate = useNavigate();
 
   const sectionIds = navigation.map((item) => item.href.replace("#", ""));
   const activeId = useScrollSpy(sectionIds);
@@ -31,12 +33,23 @@ export default function Navbar({ theme, toggleTheme }) {
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setIsOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      const offset = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: "smooth" });
+
+    if (!href.startsWith("#")) {
+      navigate(href);
+      return;
     }
+
+    if (window.location.pathname === "/") {
+      const target = document.querySelector(href);
+      if (target) {
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+      return;
+    }
+
+    navigate("/", { hash: href.replace("#", "") });
   };
 
   return (
