@@ -1,19 +1,19 @@
 export const vaultInfoItems = [
   {
-    name: "FF_HUD_code",
-    data: "#FFHUDT6O3jgUi2BVPo7eO",
+    name: "FF_HUD_CODE",
+    data: `${"#" + import.meta.env.VITE_FF_HUD_CODE}` || "COMING_SOON",
   },
   {
     name: "Emrift",
-    data: "https://emrift.vercel.app",
+    data: import.meta.env.VITE_EMRIFT_URL || "https://emrift.vercel.app",
   },
   {
     name: "Emrift_Admin",
-    data: "https://emriftadmin.vercel.app",
+    data: import.meta.env.VITE_EMRIFT_ADMIN_URL || "https://emriftadmin.vercel.app",
   },
   {
-    name: "BGMI_HUD_code",
-    data: "COMING_SOON",
+    name: "BGMI_HUD_CODE",
+    data: `${"#" + import.meta.env.VITE_BGMI_HUD_CODE}` || "COMING_SOON",
   },
 ];
 
