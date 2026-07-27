@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import { personalInfo } from "../database/personal";
 import { socialLinks } from "../database/socialLinks";
 import { navigation } from "../database/navigation";
@@ -32,20 +33,35 @@ function BrandIcon({ icon, size = 16 }) {
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const navigate = useNavigate();
 
   const scrollToTop = (e) => {
     e.preventDefault();
+    if (window.location.pathname !== "/") {
+      navigate("/");
+      return;
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const scrollToSection = (e, href) => {
     e.preventDefault();
-    const target = document.querySelector(href);
-    if (target) {
-      const offset = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: "smooth" });
+    if (!href.startsWith("#")) {
+      navigate(href);
+      return;
     }
+
+    if (window.location.pathname === "/") {
+      const target = document.querySelector(href);
+      if (target) {
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+      return;
+    }
+
+    navigate("/", { hash: href.replace("#", "") });
   };
 
   return (
@@ -73,18 +89,26 @@ export default function Footer() {
               <h4 className="text-sm font-semibold text-surface-900 dark:text-surface-100">
                 Quick Links
               </h4>
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-4 flex flex-wrap gap-3 text-sm text-surface-500 dark:text-surface-400 lg:grid lg:grid-cols-2 lg:gap-y-2 lg:gap-x-4">
                 {navigation.map((item) => (
                   <li key={item.name}>
                     <a
                       href={item.href}
                       onClick={(e) => scrollToSection(e, item.href)}
-                      className="text-sm text-surface-500 transition-colors hover:text-primary-600 dark:text-surface-400 dark:hover:text-primary-400"
+                      className="inline-block transition-colors hover:text-primary-600 dark:hover:text-primary-400"
                     >
                       {item.name}
                     </a>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    to="/private-vault"
+                    className="inline-block transition-colors hover:text-primary-600 dark:hover:text-primary-400"
+                  >
+                    Private Vault
+                  </Link>
+                </li>
               </ul>
             </div>
 
