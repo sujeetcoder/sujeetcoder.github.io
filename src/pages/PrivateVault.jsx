@@ -4,6 +4,7 @@ import { vaultInfoItems, VAULT_PASSWORD } from "../utils/utils";
 
 const STORAGE_KEY = "private-vault-state";
 const LOCKOUT_DURATION = 24 * 60 * 60 * 1000;
+const UNLOCK_DURATION = 24 * 60 * 60 * 1000;
 const MAX_ATTEMPTS = 3;
 
 function getStoredState() {
@@ -46,10 +47,13 @@ export default function PrivateVault() {
   useEffect(() => {
     const savedState = getStoredState();
 
-    if (savedState?.isUnlocked) {
-      setIsUnlocked(true);
-      setAttempts(savedState.attempts || 0);
-      return;
+    if (savedState?.isUnlocked && savedState.unlockedAt) {
+      const unlockedExpiresAt = savedState.unlockedAt + UNLOCK_DURATION;
+      if (Date.now() < unlockedExpiresAt) {
+        setIsUnlocked(true);
+        setAttempts(savedState.attempts || 0);
+        return;
+      }
     }
 
     if (savedState?.lockedUntil && isLockoutActive(savedState)) {
@@ -58,11 +62,9 @@ export default function PrivateVault() {
       return;
     }
 
-    if (savedState?.lockedUntil && Date.now() >= savedState.lockedUntil) {
-      setStoredState({ attempts: 0, isUnlocked: false, lockedUntil: null });
-      setAttempts(0);
-      setIsLocked(false);
-    }
+    setStoredState({ attempts: savedState?.attempts || 0, isUnlocked: false, lockedUntil: null, unlockedAt: null });
+    setAttempts(savedState?.attempts || 0);
+    setIsLocked(false);
   }, []);
 
   const handleSubmit = (e) => {
@@ -71,7 +73,12 @@ export default function PrivateVault() {
     if (isLocked) return;
 
     if (password === VAULT_PASSWORD) {
-      const nextState = { attempts: 0, isUnlocked: true, lockedUntil: null };
+      const nextState = {
+        attempts: 0,
+        isUnlocked: true,
+        lockedUntil: null,
+        unlockedAt: Date.now(),
+      };
       setStoredState(nextState);
       setIsUnlocked(true);
       setAttempts(0);
