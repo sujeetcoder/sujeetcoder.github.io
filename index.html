@@ -111,10 +111,15 @@
         const params = new URLSearchParams(window.location.search);
         const redirectPath = params.get('p');
         if (redirectPath) {
+          const repoBase = '/sujeetcoder.github.io';
           const cleanPath = redirectPath.startsWith('/') ? redirectPath : '/' + redirectPath;
           const [pathOnly] = cleanPath.split('#');
           const [pathNoQuery] = pathOnly.split('?');
-          window.history.replaceState(null, '', '/' + pathNoQuery);
+          const normalizedPath = pathNoQuery.startsWith(repoBase)
+            ? pathNoQuery.slice(repoBase.length) || '/'
+            : pathNoQuery || '/';
+          const target = normalizedPath.startsWith('/') ? normalizedPath : '/' + normalizedPath;
+          window.history.replaceState(null, '', target);
         }
       })();
     </script>

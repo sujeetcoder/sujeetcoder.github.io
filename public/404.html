@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Redirecting…</title>
     <script>
+      const repoBase = "/sujeetcoder.github.io";
       const path = window.location.pathname.replace(/\/$/, "");
       const search = window.location.search;
       const hash = window.location.hash;
-      const redirect = "/" + encodeURIComponent(path + search + hash);
-      window.location.replace(redirect);
+      const normalizedPath = path.startsWith(repoBase)
+        ? path.slice(repoBase.length) || "/"
+        : path || "/";
+      const redirectPath = normalizedPath + search + hash;
+      const redirectUrl = window.location.origin + "/?p=" + encodeURIComponent(redirectPath);
+      window.location.replace(redirectUrl);
     </script>
   </head>
   <body></body>
