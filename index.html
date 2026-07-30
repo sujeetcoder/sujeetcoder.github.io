@@ -115,7 +115,8 @@
           const cleanPath = redirectPath.startsWith('/') ? redirectPath : '/' + redirectPath;
           const [pathOnly] = cleanPath.split('#');
           const [pathNoQuery] = pathOnly.split('?');
-          window.history.replaceState(null, '', '/' + pathNoQuery);
+          const normalizedPath = pathNoQuery.startsWith('/') ? pathNoQuery : '/' + pathNoQuery;
+          window.history.replaceState(null, '', '/sujeetcoder.github.io' + normalizedPath);
         }
       })();
     </script>
