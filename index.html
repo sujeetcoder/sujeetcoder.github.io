@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/sujeetcoder.github.io/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f172a" />
     <meta name="author" content="Sujeet Kumar" />
@@ -70,7 +70,7 @@
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://sujeetcoder.github.io/" />
 
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/sujeetcoder.github.io/logo.png" />
     <link
       rel="icon"
       type="image/png"
@@ -102,10 +102,22 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-CbzNwin5.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BPa1llv9.css">
+    <script type="module" crossorigin src="/sujeetcoder.github.io/assets/index-CFb17wlg.js"></script>
+    <link rel="stylesheet" crossorigin href="/sujeetcoder.github.io/assets/index-BPa1llv9.css">
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const redirectPath = params.get('p');
+        if (redirectPath) {
+          const cleanPath = redirectPath.startsWith('/') ? redirectPath : '/' + redirectPath;
+          const [pathOnly] = cleanPath.split('#');
+          const [pathNoQuery] = pathOnly.split('?');
+          window.history.replaceState(null, '', '/sujeetcoder.github.io' + pathNoQuery);
+        }
+      })();
+    </script>
   </body>
 </html>
