@@ -116,7 +116,9 @@
           const [pathOnly] = cleanPath.split('#');
           const [pathNoQuery] = pathOnly.split('?');
           const normalizedPath = pathNoQuery.startsWith('/') ? pathNoQuery : '/' + pathNoQuery;
-          window.history.replaceState(null, '', '/sujeetcoder.github.io' + normalizedPath);
+
+          const target = normalizedPath === '/' ? '/' : normalizedPath;
+          window.history.replaceState(null, '', target);
         }
       })();
     </script>
