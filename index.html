@@ -102,7 +102,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-72zCBdrS.js"></script>
+    <script type="module" crossorigin src="/assets/index-DY6Vd__8.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-BPa1llv9.css">
   </head>
   <body>
@@ -112,12 +112,14 @@
         const params = new URLSearchParams(window.location.search);
         const redirectPath = params.get('p');
         if (redirectPath) {
+          const repoBase = '/sujeetcoder.github.io';
           const cleanPath = redirectPath.startsWith('/') ? redirectPath : '/' + redirectPath;
           const [pathOnly] = cleanPath.split('#');
           const [pathNoQuery] = pathOnly.split('?');
-          const normalizedPath = pathNoQuery.startsWith('/') ? pathNoQuery : '/' + pathNoQuery;
-
-          const target = normalizedPath === '/' ? '/' : normalizedPath;
+          const normalizedPath = pathNoQuery.startsWith(repoBase)
+            ? pathNoQuery.slice(repoBase.length) || '/'
+            : pathNoQuery || '/';
+          const target = normalizedPath.startsWith('/') ? normalizedPath : '/' + normalizedPath;
           window.history.replaceState(null, '', target);
         }
       })();
