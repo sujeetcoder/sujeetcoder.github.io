@@ -106,5 +106,17 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const redirectPath = params.get('p');
+        if (redirectPath) {
+          const cleanPath = redirectPath.startsWith('/') ? redirectPath : '/' + redirectPath;
+          const [pathOnly] = cleanPath.split('#');
+          const [pathNoQuery] = pathOnly.split('?');
+          window.history.replaceState(null, '', '/sujeetcoder.github.io' + pathNoQuery);
+        }
+      })();
+    </script>
   </body>
 </html>

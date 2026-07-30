@@ -4,7 +4,6 @@ import { vaultInfoItems, VAULT_PASSWORD } from "../utils/utils";
 
 const STORAGE_KEY = "private-vault-state";
 const LOCKOUT_DURATION = 24 * 60 * 60 * 1000;
-const UNLOCK_DURATION = 24 * 60 * 60 * 1000;
 const MAX_ATTEMPTS = 3;
 
 function getStoredState() {
@@ -47,22 +46,13 @@ export default function PrivateVault() {
   useEffect(() => {
     const savedState = getStoredState();
 
-    if (savedState?.isUnlocked && savedState.unlockedAt) {
-      const unlockedExpiresAt = savedState.unlockedAt + UNLOCK_DURATION;
-      if (Date.now() < unlockedExpiresAt) {
-        setIsUnlocked(true);
-        setAttempts(savedState.attempts || 0);
-        return;
-      }
-    }
-
     if (savedState?.lockedUntil && isLockoutActive(savedState)) {
       setIsLocked(true);
       setLockoutHours(getRemainingLockoutTime(savedState.lockedUntil));
       return;
     }
 
-    setStoredState({ attempts: savedState?.attempts || 0, isUnlocked: false, lockedUntil: null, unlockedAt: null });
+    setStoredState({ attempts: savedState?.attempts || 0, isUnlocked: false, lockedUntil: null });
     setAttempts(savedState?.attempts || 0);
     setIsLocked(false);
   }, []);
@@ -77,7 +67,6 @@ export default function PrivateVault() {
         attempts: 0,
         isUnlocked: true,
         lockedUntil: null,
-        unlockedAt: Date.now(),
       };
       setStoredState(nextState);
       setIsUnlocked(true);
