@@ -16,6 +16,14 @@ export const vaultInfoItems = [
     data: import.meta.env.VITE_EMRIFT_ADMIN_URL || "https://emriftadmin.vercel.app",
   },
   {
+    name: "GramKist",
+    data: import.meta.env.VITE_GRAMKIST_URL || "https://gramkist.vercel.app",
+  },
+  {
+    name: "GramKist_Admin",
+    data: import.meta.env.VITE_GRAMKIST_ADMIN_URL || "https://gramkistadmin.vercel.app",
+  },
+  {
     name: "BGMI_HUD_CODE",
     data: "#" + (import.meta.env.VITE_BGMI_HUD_CODE || "COMING_SOON"),
   },
@@ -25,6 +33,6 @@ export const vaultInfoItems = [
   },
 ];
 
-export const VAULT_PASSWORD = import.meta.env.VITE_PRIVATE_VAULT_PASSWORD || "";
+export const VAULT_PASSWORD = import.meta.env.VITE_PRIVATE_VAULT_PASSWORD || "88888888";
 
 export default vaultInfoItems;
